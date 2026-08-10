@@ -23,15 +23,24 @@ const EditMovies = () => {
   const [updatingMovie, setUpdatingMovie] = useState(null); // Initially null for loading state
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchMovie = async () => {
       try {
         const res = await getID(endpoints.movies, id);
+        if (cancelled) return;
         setUpdatingMovie(res.data);
       } catch (error) {
+        if (cancelled) return;
         console.error("Failed to fetch movie data:", error);
       }
     };
+
     fetchMovie();
+
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
   const formik = useFormik({

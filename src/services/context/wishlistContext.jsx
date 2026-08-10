@@ -1,46 +1,72 @@
-import { createContext, useContext, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import PropTypes from "prop-types";
 
 const WishlistContext = createContext(null);
 
-export const WishlistProvider = ({ children }) => {
-  let localWishlist = [];
-  if (localStorage.getItem("wishlist")) {
-    localWishlist = JSON.parse(localStorage.getItem("wishlist"));
-  } else {
-    localStorage.setItem("wishlist", JSON.stringify([]));
+const WISHLIST_KEY = "wishlist:v1";
+const LEGACY_WISHLIST_KEY = "wishlist";
+
+const readStoredWishlist = () => {
+  const raw =
+    localStorage.getItem(WISHLIST_KEY) ??
+    localStorage.getItem(LEGACY_WISHLIST_KEY);
+
+  if (!raw) {
+    return [];
   }
 
-  const [wishlist, setWishlist] = useState(localWishlist);
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
 
-  const checkWishlist = (id) => {
-    return wishlist.find((x) => x.id === id);
-  };
+export const WishlistProvider = ({ children }) => {
+  const [wishlist, setWishlist] = useState(() => {
+    const initial = readStoredWishlist();
+    localStorage.removeItem(LEGACY_WISHLIST_KEY);
+    return initial;
+  });
 
-  const addToWishlist = (payload) => {
-    setWishlist([...wishlist, payload]);
-    const localWish = JSON.parse(localStorage.getItem("wishlist"));
-    localStorage.setItem("wishlist", JSON.stringify([...localWish, payload]));
-  };
+  useEffect(() => {
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
+  }, [wishlist]);
 
-  const removeFromWishlist = (id) => {
-    const updatedWishlist = wishlist.filter((x) => x.id !== id);
-    setWishlist(updatedWishlist);
-    localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
-  };
+  const checkWishlist = useCallback(
+    (id) => wishlist.find((x) => x.id === id),
+    [wishlist]
+  );
+
+  const addToWishlist = useCallback((payload) => {
+    setWishlist((current) => [...current, payload]);
+  }, []);
+
+  const removeFromWishlist = useCallback((id) => {
+    setWishlist((current) => current.filter((x) => x.id !== id));
+  }, []);
+
+  const value = useMemo(
+    () => ({
+      wishlist,
+      addToWishlist,
+      removeFromWishlist,
+      setWishlist,
+      checkWishlist,
+    }),
+    [wishlist, addToWishlist, removeFromWishlist, checkWishlist]
+  );
 
   return (
-    <WishlistContext.Provider
-      value={{
-        wishlist,
-        addToWishlist,
-        removeFromWishlist,
-        setWishlist,
-        checkWishlist,
-      }}
-    >
-      {children}
-    </WishlistContext.Provider>
+    <WishlistContext.Provider value={value}>{children}</WishlistContext.Provider>
   );
 };
 

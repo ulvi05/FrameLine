@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { deleteAPI, getID } from "../../services/api/api";
-import { BASE_URL, endpoints } from "../../config/constants";
+import { endpoints } from "../../config/constants";
 import { Button, Grid } from "@mui/material";
 import Container from "../../components/Container";
 import Card from "@mui/material/Card";
@@ -11,43 +11,45 @@ import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import Swal from "sweetalert2";
 import { Helmet } from "react-helmet";
+import { useAuth } from "../../services/context/authContext.jsx";
 
 const MoviesDetail = () => {
   const { id } = useParams();
   const [movie, setMovie] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [userRole, setUserRole] = useState("");
+  const { auth } = useAuth();
   const navigate = useNavigate();
+  const isAdmin = auth?.role === "admin";
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchMovie = async () => {
       try {
         const res = await getID(endpoints.movies, id);
+        if (cancelled) return;
         if (res.error) {
           setError(res.error);
         } else {
           setMovie(res.data);
         }
       } catch (err) {
+        if (cancelled) return;
         setError(err);
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
 
     fetchMovie();
-    fetch(`${BASE_URL}/users`)
-      .then((response) => response.json())
-      .then((data) => {
-        const currentUser = data.find((user) => user.username === "ulvi21");
-        if (currentUser) {
-          setUserRole(currentUser.role);
-        }
-      });
-  }, [id]);
 
-  const isAdmin = userRole === "admin";
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
 
   const handleDelete = async () => {
     if (!isAdmin) {

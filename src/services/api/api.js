@@ -59,18 +59,6 @@ export async function patchAPI(endpoint, id, payload) {
   }
 }
 
-//put fetch
-
-export async function putAPI(endpoint, id, payload) {
-  try {
-    const res = await axios.put(`${BASE_URL}/${endpoint}/${id}`, payload);
-    return res.data;
-  } catch (err) {
-    console.error("Error updating data:", err);
-    throw err;
-  }
-}
-
 //post fetch
 export async function postAPI(endpoint, payload) {
   try {

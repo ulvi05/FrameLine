@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import useLocalStorage from "../../hooks/useLocalStorage";
 import PropTypes from "prop-types";
 import { getID } from "../api/api";
@@ -23,28 +30,34 @@ export const AuthProvider = ({ children }) => {
     }
   }, [localAuth]);
 
-  const login = (payload) => {
-    const response = { ...payload };
-    response.userId = payload.id;
-    response.role = payload.role;
-    setAuth(response);
-    setUser(() => {
-      getID(endpoints.users, payload.id).then((res) => {
-        setUser({ ...res.data });
+  const login = useCallback(
+    (payload) => {
+      const response = { ...payload };
+      response.userId = payload.id;
+      response.role = payload.role;
+      setAuth(response);
+      setUser(() => {
+        getID(endpoints.users, payload.id).then((res) => {
+          setUser({ ...res.data });
+        });
       });
-    });
-    setLocalAuth({ userId: payload.id, role: payload.role });
-  };
+      setLocalAuth({ userId: payload.id, role: payload.role });
+    },
+    [setLocalAuth]
+  );
 
-  const logout = () => {
+  const logout = useCallback(() => {
     setAuth(null);
     setLocalAuth(null);
-  };
+  }, [setLocalAuth]);
+
+  const value = useMemo(
+    () => ({ auth, login, logout, user, setUser }),
+    [auth, login, logout, user]
+  );
 
   return (
-    <AuthContext.Provider value={{ auth, login, logout, user, setUser }}>
-      {children}
-    </AuthContext.Provider>
+    <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
   );
 };
 

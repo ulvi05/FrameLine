@@ -56,7 +56,11 @@ const Sidebar = ({ active }) => {
 
         {auth && (
           <li>
-            <button className={styles.logoutBtn} onClick={handleLogout}>
+            <button
+              type="button"
+              className={styles.logoutBtn}
+              onClick={handleLogout}
+            >
               Logout
             </button>
           </li>

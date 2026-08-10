@@ -87,6 +87,8 @@ const Header = () => {
             )}
           </ul>
           <button
+            type="button"
+            aria-label={SidebarOpen ? "Close menu" : "Open menu"}
             onClick={() => setSidebarOpen(!SidebarOpen)}
             className={styles.bar}
           >

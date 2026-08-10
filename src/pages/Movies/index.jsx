@@ -1,8 +1,7 @@
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { deleteAPI, getAll } from "../../services/api/api";
-import { BASE_URL, endpoints } from "../../config/constants";
+import { endpoints } from "../../config/constants";
 import { CircularProgress, Grid, Box } from "@mui/material";
 import Container from "../../components/Container";
 import Card from "@mui/material/Card";
@@ -16,32 +15,37 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 import { MdFavoriteBorder } from "react-icons/md";
 import { MdFavorite } from "react-icons/md";
 import { useWishlist } from "../../services/context/wishlistContext.jsx";
+import { useAuth } from "../../services/context/authContext.jsx";
 
 const Movies = () => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [userRole, setUserRole] = useState("");
+  const { auth } = useAuth();
   const { wishlist, addToWishlist, removeFromWishlist, checkWishlist } =
     useWishlist();
+  const isAdmin = auth?.role === "admin";
 
   useEffect(() => {
-    getAll(endpoints.movies).then((resp) => {
-      setMovies([...resp.data]);
-      setLoading(resp.loading);
-      setError(resp.error);
-    });
-    fetch(`${BASE_URL}/users`)
-      .then((response) => response.json())
-      .then((data) => {
-        const currentUser = data.find((user) => user.admin === "admin");
-        if (currentUser) {
-          setUserRole(currentUser.role);
-        }
-      });
-  }, []);
+    let cancelled = false;
 
-  const isAdmin = userRole === "admin";
+    getAll(endpoints.movies)
+      .then((resp) => {
+        if (cancelled) return;
+        setMovies([...(resp.data ?? [])]);
+        setLoading(resp.loading);
+        setError(resp.error);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setError(err);
+        setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   if (loading) {
     return (
