@@ -8,7 +8,7 @@ const useLocalStorage = (key, defaultValue) => {
       currentValue = JSON.parse(
         localStorage.getItem(key) || String(defaultValue)
       );
-    } catch (error) {
+    } catch {
       currentValue = defaultValue;
     }
 

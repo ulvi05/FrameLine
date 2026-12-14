@@ -1,4 +1,3 @@
-import React from "react";
 import { useWishlist } from "../../services/context/wishlistContext";
 import {
   Paper,

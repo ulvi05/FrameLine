@@ -36,11 +36,6 @@ export const AuthProvider = ({ children }) => {
       response.userId = payload.id;
       response.role = payload.role;
       setAuth(response);
-      setUser(() => {
-        getID(endpoints.users, payload.id).then((res) => {
-          setUser({ ...res.data });
-        });
-      });
       setLocalAuth({ userId: payload.id, role: payload.role });
     },
     [setLocalAuth]
@@ -68,6 +63,7 @@ AuthProvider.propTypes = {
   ]),
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook bilərəkdən provider ilə eyni faylda saxlanılır
 export const useAuth = () => {
   return useContext(AuthContext);
 };

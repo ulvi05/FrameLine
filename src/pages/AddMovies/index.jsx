@@ -1,5 +1,4 @@
 import { useFormik } from "formik";
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { postAPI } from "../../services/api/api";
 import { endpoints } from "../../config/constants";

@@ -80,7 +80,7 @@ const MoviesDetail = () => {
           icon: "success",
         });
         navigate("/movies");
-      } catch (error) {
+      } catch {
         await Swal.fire({
           title: "Error!",
           text: "There was a problem deleting the file.",

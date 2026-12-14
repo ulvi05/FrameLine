@@ -77,6 +77,7 @@ WishlistProvider.propTypes = {
   ]),
 };
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook bilərəkdən provider ilə eyni faylda saxlanılır
 export const useWishlist = () => {
   return useContext(WishlistContext);
 };

@@ -1,4 +1,3 @@
-import { Grid } from "@mui/material";
 import Container from "../../components/Container";
 import styles from "./index.module.scss";
 import Card from "@mui/material/Card";

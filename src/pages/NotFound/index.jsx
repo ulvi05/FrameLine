@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Box, Typography } from "@mui/material";
 import { Helmet } from "react-helmet";
@@ -32,8 +31,8 @@ function NotFound() {
           Oops! The page you are looking for does not exist.
         </Typography>
         <Typography variant="h5" color="black" paragraph>
-          It looks like you've followed a broken link or entered a URL that
-          doesn't exist on this site.
+          It looks like you&apos;ve followed a broken link or entered a URL that
+          doesn&apos;t exist on this site.
         </Typography>
         <Button
           variant="contained"
