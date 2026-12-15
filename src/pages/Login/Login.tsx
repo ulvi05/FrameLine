@@ -1,7 +1,8 @@
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Anchor, Button, Paper, PasswordInput, Stack, Text, TextInput, Title } from "@mantine/core";
+import { Anchor, Button, Center, Paper, PasswordInput, Stack, Text, TextInput, Title } from "@mantine/core";
+import { LogoMark } from "../../components/Logo/Logo";
 import { toast } from "sonner";
 import { usersApi } from "../../services/api/api";
 import { useAuth } from "../../services/context/authContext";
@@ -11,13 +12,15 @@ import classes from "../../styles/auth.module.css";
 export default function Login() {
   const navigate = useNavigate();
   const { auth, login } = useAuth();
+  const location = useLocation();
+  const from = (location.state as { from?: string } | null)?.from ?? "/";
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
-  if (auth) return <Navigate to="/" replace />;
+  if (auth) return <Navigate to={from} replace />;
 
   const onSubmit = async (values: LoginValues) => {
     try {
@@ -28,7 +31,7 @@ export default function Login() {
       }
       login(user);
       toast.success(`Welcome back, ${user.username}!`);
-      navigate("/");
+      navigate(from, { replace: true });
     } catch {
       toast.error("Could not reach the server. Please try again.");
     }
@@ -36,13 +39,16 @@ export default function Login() {
 
   return (
     <div className={classes.wrapper}>
-      <title>Sign in · MovieMania</title>
+      <title>Sign in · Frameline</title>
       <Paper className={classes.card} p="xl" radius="lg" withBorder>
+        <Center mb="md">
+          <LogoMark size={44} />
+        </Center>
         <Title order={2} ta="center">
           Welcome back
         </Title>
         <Text c="dimmed" size="sm" ta="center" mt={4} mb="lg">
-          Sign in to continue to MovieMania
+          Sign in to continue to Frameline
         </Text>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>

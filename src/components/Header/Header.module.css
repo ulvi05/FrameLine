@@ -1,11 +1,3 @@
-.logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: var(--mantine-color-red-6);
-  text-decoration: none;
-}
-
 .link {
   display: flex;
   align-items: center;
@@ -29,4 +21,23 @@
 .active {
   color: var(--mantine-color-white);
   background-color: rgba(255, 255, 255, 0.08);
+}
+
+.userButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 3px;
+  border-radius: 999px;
+  color: var(--mantine-color-dark-1);
+  transition: background-color 150ms ease;
+
+  &:hover,
+  &[data-expanded] {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.menuUser {
+  padding: 8px 12px 10px;
 }

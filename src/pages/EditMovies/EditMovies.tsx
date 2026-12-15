@@ -28,7 +28,7 @@ export default function EditMovies() {
 
   return (
     <>
-      <title>{`Edit ${title} · MovieMania`}</title>
+      <title>{`Edit ${title} · Frameline`}</title>
       <MovieForm
         key={movie.id}
         heading="Edit movie"

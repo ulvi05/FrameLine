@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { moviesApi } from "./api/api";
+import { moviesApi, usersApi } from "./api/api";
 import { getTmdbMovie, getTrending, hasTmdbKey } from "./api/tmdb";
 import type { Movie, MovieInput } from "../types";
 
@@ -8,7 +8,16 @@ export const queryKeys = {
   movie: (id: string) => ["movies", id] as const,
   trending: ["tmdb", "trending"] as const,
   tmdbMovie: (id: string) => ["tmdb", "movie", id] as const,
+  user: (id: string) => ["users", id] as const,
 };
+
+export const useUser = (id: string | undefined) =>
+  useQuery({
+    queryKey: queryKeys.user(id ?? ""),
+    queryFn: () => usersApi.get(id ?? ""),
+    enabled: Boolean(id),
+    staleTime: Infinity,
+  });
 
 export const useMovies = () =>
   useQuery({ queryKey: queryKeys.movies, queryFn: moviesApi.list });

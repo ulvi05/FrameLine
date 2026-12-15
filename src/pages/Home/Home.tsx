@@ -43,7 +43,7 @@ export default function Home() {
 
   return (
     <>
-      <title>MovieMania</title>
+      <title>Frameline</title>
 
       <section
         className={classes.hero}
@@ -68,13 +68,13 @@ export default function Home() {
                   View details
                 </Button>
                 <Button component={Link} to="/movies" size="lg" variant="default">
-                  My movies
+                  Browse collection
                 </Button>
               </Group>
             </div>
           ) : (
             <div className={classes.heroContent}>
-              <Title className={classes.heroTitle}>Welcome to MovieMania</Title>
+              <Title className={classes.heroTitle}>Welcome to Frameline</Title>
               <Text className={classes.heroText}>Experience the magic of movies.</Text>
               <Group mt="xl">
                 <Button component={Link} to="/movies" size="lg">
@@ -117,7 +117,7 @@ export default function Home() {
         <section className={classes.row}>
           <Group justify="space-between" align="baseline" mb="md">
             <Title order={2} size="h3">
-              My collection
+              Collection
             </Title>
             <Anchor component={Link} to="/movies" c="dimmed" size="sm">
               See all

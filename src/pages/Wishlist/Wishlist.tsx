@@ -10,7 +10,7 @@ export default function Wishlist() {
 
   return (
     <Container size="xl" py="xl">
-      <title>Wishlist · MovieMania</title>
+      <title>Wishlist · Frameline</title>
       <Title order={1} size="h2" mb="lg">
         My wishlist
       </Title>

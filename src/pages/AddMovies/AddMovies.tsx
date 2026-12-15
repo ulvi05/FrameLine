@@ -20,7 +20,7 @@ export default function AddMovies() {
 
   return (
     <>
-      <title>Add movie · MovieMania</title>
+      <title>Add movie · Frameline</title>
       <MovieForm heading="Add new movie" submitLabel="Add movie" onSubmit={handleSubmit} />
     </>
   );

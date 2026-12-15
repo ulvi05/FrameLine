@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useDeleteMovie, useMovie } from "../../services/queries";
 import { useAuth } from "../../services/context/authContext";
 import { useWishlist } from "../../services/context/wishlistContext";
+import { useRequireAuth } from "../../hooks/useRequireAuth";
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal";
 import { ErrorState, PageLoader } from "../../components/Feedback/Feedback";
 import classes from "../../styles/detail.module.css";
@@ -15,7 +16,8 @@ export default function MoviesDetail() {
   const navigate = useNavigate();
   const { data: movie, isPending, isError, refetch } = useMovie(id);
   const deleteMovie = useDeleteMovie();
-  const { isAdmin } = useAuth();
+  const { auth, isAdmin } = useAuth();
+  const requireAuth = useRequireAuth();
   const { isInWishlist, toggleWishlist, removeFromWishlist } = useWishlist();
   const [deleteOpened, deleteModal] = useDisclosure(false);
 
@@ -37,7 +39,7 @@ export default function MoviesDetail() {
 
   return (
     <section className={classes.backdrop} style={{ backgroundImage: `url(${movie.coverImg})` }}>
-      <title>{`${movie.title} · MovieMania`}</title>
+      <title>{`${movie.title} · Frameline`}</title>
       <Container size="lg" className={classes.content}>
         <img className={classes.poster} src={movie.coverImg} alt={movie.title} />
         <Stack gap="md" maw={640}>
@@ -70,18 +72,20 @@ export default function MoviesDetail() {
             <Button
               variant={liked ? "filled" : "light"}
               leftSection={<Heart size={16} fill={liked ? "currentColor" : "none"} />}
-              onClick={() => toggleWishlist(movie)}
+              onClick={() => requireAuth(() => toggleWishlist(movie), "Sign in to save movies to your wishlist")}
             >
               {liked ? "In wishlist" : "Add to wishlist"}
             </Button>
-            <Button
-              component={Link}
-              to={`/edit-movies/${movie.id}`}
-              variant="default"
-              leftSection={<Pencil size={16} />}
-            >
-              Edit
-            </Button>
+            {auth && (
+              <Button
+                component={Link}
+                to={`/edit-movies/${movie.id}`}
+                variant="default"
+                leftSection={<Pencil size={16} />}
+              >
+                Edit
+              </Button>
+            )}
             {isAdmin && (
               <Button
                 color="red"

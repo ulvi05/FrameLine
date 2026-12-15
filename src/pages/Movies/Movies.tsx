@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { useDeleteMovie, useMovies } from "../../services/queries";
 import { useAuth } from "../../services/context/authContext";
 import { useWishlist } from "../../services/context/wishlistContext";
+import { useRequireAuth } from "../../hooks/useRequireAuth";
 import PosterCard, { PosterCardSkeleton } from "../../components/PosterCard/PosterCard";
 import ConfirmModal from "../../components/ConfirmModal/ConfirmModal";
 import { EmptyState, ErrorState } from "../../components/Feedback/Feedback";
@@ -25,7 +26,8 @@ const GRID_COLS = { base: 2, xs: 3, sm: 4, lg: 5 };
 export default function Movies() {
   const { data: movies, isPending, isError, refetch } = useMovies();
   const deleteMovie = useDeleteMovie();
-  const { isAdmin } = useAuth();
+  const { auth, isAdmin } = useAuth();
+  const requireAuth = useRequireAuth();
   const { isInWishlist, toggleWishlist, removeFromWishlist } = useWishlist();
   const [search, setSearch] = useState("");
   const [toDelete, setToDelete] = useState<Movie | null>(null);
@@ -47,11 +49,11 @@ export default function Movies() {
 
   return (
     <Container size="xl" py="xl">
-      <title>Movies · MovieMania</title>
+      <title>Movies · Frameline</title>
 
       <Group justify="space-between" mb="lg">
         <Title order={1} size="h2">
-          My collection
+          Movies
         </Title>
         <Group>
           <TextInput
@@ -61,9 +63,11 @@ export default function Movies() {
             onChange={(event) => setSearch(event.currentTarget.value)}
             aria-label="Search movies"
           />
-          <Button component={Link} to="/add-movies" leftSection={<Plus size={16} />}>
-            Add movie
-          </Button>
+          {auth && (
+            <Button component={Link} to="/add-movies" leftSection={<Plus size={16} />}>
+              Add movie
+            </Button>
+          )}
         </Group>
       </Group>
 
@@ -99,7 +103,7 @@ export default function Movies() {
                       <ActionIcon
                         variant={liked ? "filled" : "default"}
                         color="red"
-                        onClick={() => toggleWishlist(movie)}
+                        onClick={() => requireAuth(() => toggleWishlist(movie), "Sign in to save movies to your wishlist")}
                         aria-label={wishLabel}
                       >
                         <Heart size={16} fill={liked ? "currentColor" : "none"} />

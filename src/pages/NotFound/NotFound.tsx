@@ -4,7 +4,7 @@ import { Button, Center, Stack, Text, Title } from "@mantine/core";
 export default function NotFound() {
   return (
     <Center h="70vh" px="md">
-      <title>Not found · MovieMania</title>
+      <title>Not found · Frameline</title>
       <Stack align="center" gap="sm" ta="center">
         <Title fz={120} lh={1} c="red.7">
           404

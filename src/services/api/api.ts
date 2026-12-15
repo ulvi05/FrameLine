@@ -17,6 +17,7 @@ export const moviesApi = {
 };
 
 export const usersApi = {
+  get: async (id: string) => (await api.get<User>(`/users/${id}`)).data,
   findByEmail: async (email: string): Promise<User | undefined> =>
     (await api.get<User[]>("/users", { params: { email } })).data[0],
   findByUsername: async (username: string): Promise<User | undefined> =>

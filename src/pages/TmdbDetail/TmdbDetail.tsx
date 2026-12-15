@@ -35,7 +35,7 @@ export default function TmdbDetail() {
       className={classes.backdrop}
       style={backdrop ? { backgroundImage: `url(${backdrop})` } : undefined}
     >
-      <title>{`${movie.title} · MovieMania`}</title>
+      <title>{`${movie.title} · Frameline`}</title>
       <Container size="lg" className={classes.content}>
         {poster && <img className={classes.poster} src={poster} alt={movie.title} />}
 

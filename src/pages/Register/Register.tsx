@@ -1,7 +1,8 @@
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Anchor, Button, Paper, PasswordInput, Stack, Text, TextInput, Title } from "@mantine/core";
+import { Anchor, Button, Center, Paper, PasswordInput, Stack, Text, TextInput, Title } from "@mantine/core";
+import { LogoMark } from "../../components/Logo/Logo";
 import { toast } from "sonner";
 import { usersApi } from "../../services/api/api";
 import { useAuth } from "../../services/context/authContext";
@@ -51,8 +52,11 @@ export default function Register() {
 
   return (
     <div className={classes.wrapper}>
-      <title>Sign up · MovieMania</title>
+      <title>Sign up · Frameline</title>
       <Paper className={classes.card} p="xl" radius="lg" withBorder>
+        <Center mb="md">
+          <LogoMark size={44} />
+        </Center>
         <Title order={2} ta="center">
           Create account
         </Title>
