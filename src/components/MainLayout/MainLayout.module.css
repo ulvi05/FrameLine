@@ -1,0 +1,22 @@
+.header {
+  background-color: rgba(11, 11, 15, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+}
+
+.footer {
+  padding: var(--mantine-spacing-lg);
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}

@@ -1,0 +1,41 @@
+.link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.poster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+  background-color: var(--mantine-color-dark-6);
+  color: var(--mantine-color-dark-3);
+
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms ease;
+  }
+}
+
+.link:hover .poster img {
+  transform: scale(1.05);
+}
+
+.rating {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+
+  & svg {
+    color: #f5c518;
+  }
+}
