@@ -8,6 +8,7 @@ import {
   Paper,
   Select,
   Stack,
+  Textarea,
   TextInput,
   Title,
 } from "@mantine/core";
@@ -98,6 +99,15 @@ export default function MovieForm({
                   error={errors.genre?.message}
                 />
               )}
+            />
+            <Textarea
+              label="Overview"
+              placeholder="A short description of the movie"
+              autosize
+              minRows={3}
+              maxRows={6}
+              {...register("overview")}
+              error={errors.overview?.message}
             />
             <TextInput
               label="Cover image URL"

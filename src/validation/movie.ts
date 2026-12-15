@@ -17,6 +17,7 @@ export const movieSchema = z.object({
     .max(maxYear, `Year must be ${maxYear} or earlier`),
   genre: z.enum(GENRES, { error: "Select a genre" }),
   coverImg: z.url("Enter a valid image URL"),
+  overview: z.string().trim().max(500, "Overview must be at most 500 characters").optional(),
 });
 
 export type MovieFormValues = z.infer<typeof movieSchema>;

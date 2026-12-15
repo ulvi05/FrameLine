@@ -54,6 +54,11 @@ export default function MoviesDetail() {
               {movie.genre}
             </Badge>
           </Group>
+          {movie.overview && (
+            <Text size="lg" lh={1.6}>
+              {movie.overview}
+            </Text>
+          )}
           <Text c="dimmed">
             <Text span fw={600} c="white">
               Director:

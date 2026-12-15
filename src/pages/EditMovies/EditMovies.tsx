@@ -24,7 +24,7 @@ export default function EditMovies() {
     }
   };
 
-  const { title, artist, year, genre, coverImg } = movie;
+  const { title, artist, year, genre, coverImg, overview = "" } = movie;
 
   return (
     <>
@@ -33,7 +33,7 @@ export default function EditMovies() {
         key={movie.id}
         heading="Edit movie"
         submitLabel="Save changes"
-        defaultValues={{ title, artist, year, genre, coverImg }}
+        defaultValues={{ title, artist, year, genre, coverImg, overview }}
         onSubmit={handleSubmit}
       />
     </>

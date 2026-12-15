@@ -1,9 +1,22 @@
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Anchor, Button, Center, Paper, PasswordInput, Stack, Text, TextInput, Title } from "@mantine/core";
+import {
+  Anchor,
+  Button,
+  Center,
+  Divider,
+  Paper,
+  PasswordInput,
+  Stack,
+  Text,
+  TextInput,
+  Title,
+} from "@mantine/core";
+import { FlaskConical } from "lucide-react";
 import { LogoMark } from "../../components/Logo/Logo";
 import { toast } from "sonner";
+import { DEMO_ACCOUNT } from "../../config/constants";
 import { usersApi } from "../../services/api/api";
 import { useAuth } from "../../services/context/authContext";
 import { loginSchema, type LoginValues } from "../../validation/user";
@@ -17,6 +30,7 @@ export default function Login() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
@@ -35,6 +49,13 @@ export default function Login() {
     } catch {
       toast.error("Could not reach the server. Please try again.");
     }
+  };
+
+  const signInAsDemo = () => {
+    if (!DEMO_ACCOUNT) return;
+    setValue("email", DEMO_ACCOUNT.email);
+    setValue("password", DEMO_ACCOUNT.password);
+    void handleSubmit(onSubmit)();
   };
 
   return (
@@ -71,6 +92,24 @@ export default function Login() {
             </Button>
           </Stack>
         </form>
+
+        {DEMO_ACCOUNT && (
+          <>
+            <Divider label="Just looking around?" labelPosition="center" my="lg" />
+            <Button
+              variant="default"
+              fullWidth
+              leftSection={<FlaskConical size={16} />}
+              onClick={signInAsDemo}
+              disabled={isSubmitting}
+            >
+              Try the demo account
+            </Button>
+            <Text size="xs" c="dimmed" ta="center" mt={6}>
+              Signs you in as {DEMO_ACCOUNT.email} (regular user)
+            </Text>
+          </>
+        )}
 
         <Text size="sm" ta="center" mt="lg" c="dimmed">
           Don&apos;t have an account?{" "}

@@ -8,6 +8,12 @@
   A dark, cinematic movie app: discover what's trending, keep your own movie collection and save favourites to a wishlist.
 </p>
 
+<p align="center">
+  <a href="https://frameline.ulvii.dev"><strong>Live demo →</strong></a>
+  <br />
+  <sub>Use <strong>Try the demo account</strong> on the login page to sign in without registering.</sub>
+</p>
+
 ---
 
 ## Features
@@ -57,6 +63,8 @@ The app runs at http://localhost:5173.
 | --- | --- | --- |
 | `VITE_TMDB_API_KEY` | No | A TMDB v3 API key **or** a v4 Read Access Token ([get one here](https://www.themoviedb.org/settings/api)). Without it, the TMDB sections are hidden and the rest of the app still works. |
 | `VITE_API_URL` | No | Base URL of the movies/users API. Defaults to the hosted json-server instance. |
+| `VITE_DEMO_EMAIL` | No | Email of a regular (non-admin) user that exists in the API. Together with `VITE_DEMO_PASSWORD`, it shows a **Try the demo account** button on the login page. |
+| `VITE_DEMO_PASSWORD` | No | Password of the demo user. If either demo variable is empty, the button is hidden. |
 
 > Vite inlines `VITE_*` variables into the client bundle, so the TMDB key is visible in the browser. Use a read-only key.
 
@@ -119,7 +127,7 @@ Do not use real passwords. A production version needs a real backend with hashed
 
 ## Deployment
 
-The app is set up for [Vercel](https://vercel.com/). `vercel.json` rewrites all routes to `index.html` so client-side routing works. Add `VITE_TMDB_API_KEY` (and `VITE_API_URL` if you need it) under **Project → Settings → Environment Variables**.
+The app is set up for [Vercel](https://vercel.com/). `vercel.json` rewrites all routes to `index.html` so client-side routing works. Add `VITE_TMDB_API_KEY`, `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD` (and `VITE_API_URL` if you need it) under **Project → Settings → Environment Variables**.
 
 ## Credits
 

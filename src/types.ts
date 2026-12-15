@@ -9,6 +9,7 @@ export interface Movie {
   artist: string;
   year: number;
   coverImg: string;
+  overview?: string;
 }
 
 export type MovieInput = Omit<Movie, "id">;
